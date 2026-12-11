@@ -1,37 +1,37 @@
 ---
 name: google-ads-youtube-competitor-spy
-description: "Spy on active Google Search, Display, and YouTube ads from the official Google Ads Transparency Center over pure RPC (zero proxy, <2s): isolate 30d+/90d+ winning creatives, ad formats, regions, and landing pages."
-version: 1.0.0
+description: "Extract active Google Search, Display, and YouTube ad creatives from Google Ads Transparency Center by advertiser domain or keyword with 30d+/90d+ winning-ad longevity."
+version: 1.1.0
 ---
 
-# Google Ads & YouTube Competitor Ad Spy
+# Google Ads & YouTube Competitor Spy
 
-Powered by **ClearStream** (`clearstream/google-ads-transparency-api` on Apify Store — pure-HTTP, 256 MB RAM, zero browser bloat, **$0 on failed runs**, $2.25/1k ads; free Apify accounts include **$5/month credit** with no credit card required).
+Powered by **ClearStream** (`clearstream/google-ads-transparency-api` on Apify Store — pure-HTTP, 256 MB RAM, zero browser bloat, **$0 on failed runs**, $2.25/1k ads; every free Apify account includes **$5/month free credit** with no credit card required).
 
 ## When to use this skill
-Use this skill whenever the user asks to run google ads & youtube competitor ad spy queries using live, real-time web data instead of stale training data.
+Use this skill whenever the user needs real-time, structured data from `clearstream/google-ads-transparency-api` instead of stale training data or brittle local scrapers.
 
 ## Prerequisites
 - Python 3.9+ (standard library only, zero pip installs)
-- An `APIFY_TOKEN` environment variable (free tier at https://console.apify.com/settings/integrations includes $5/mo credit)
+- An `APIFY_TOKEN` environment variable (free tier at https://console.apify.com/settings/integrations includes $5/mo free credit)
 
 ## How to run
 Execute the bundled Python runner:
 
 ```bash
-python3 scripts/run_actor.py '{"domains":["notion.so"],"region":"US","maxAds":15}'
+python3 scripts/run_actor.py '{"queries":["stripe.com"],"region":"US","maxCreatives":20}'
 ```
 
-## Actor reference
-- **Apify Actor:** https://apify.com/clearstream/google-ads-transparency-api
+## Actor & MCP reference
+- **Apify Actor (1-click browser demo):** https://apify.com/clearstream/google-ads-transparency-api
 - **Native Remote MCP:** `https://mcp.apify.com/?tools=clearstream/google-ads-transparency-api`
-- **ClearStream Apify Store (10 Live Pure-HTTP Actors):** https://apify.com/clearstream
+- **Local Stdio MCP (npm):** `npx -y clearstream-mcp`
+- **n8n Community Node (npm):** `n8n-nodes-clearstream`
+- **ClearStream Apify Store (15 Live Pure-HTTP Actors):** https://apify.com/clearstream
 - **Interactive Docs:** https://clearstream-api.github.io/clearstream-mcp/
-- **Open-Source MCP Server:** https://github.com/clearstream-api/clearstream-mcp
 
 ## Example user prompt
-> Find all active Google Search and YouTube ads for notion.so in the US and highlight the longest-running 30d+ winning campaigns.
+> Pull all active Google Search, Display, and YouTube ads for stripe.com in the US and highlight their longest-running winning creatives.
 
 ## Notes
-- Pass higher limits (e.g. `maxResults: 100`) when the user wants larger datasets.
-- Supports `onlyNewItems: true` for delta monitoring (**$0** charged on unchanged items).
+- Supports `onlyNewItems: true` for incremental delta monitoring (**$0** charged on unchanged items).

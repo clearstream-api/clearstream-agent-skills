@@ -7,6 +7,8 @@ import urllib.request
 import urllib.error
 
 ACTOR_ID = "clearstream/seo-technical-audit-ai-api".replace("/", "~")
+DEFAULT_PAYLOAD = {"urls": ["https://apify.com"], "checkDomainFiles": true, "followRedirects": true}
+
 
 def run_actor(payload: dict) -> list:
     token = os.environ.get("APIFY_TOKEN", "").strip()
@@ -35,8 +37,8 @@ def run_actor(payload: dict) -> list:
         body = exc.read().decode("utf-8", errors="replace")[:500]
         raise SystemExit(f"Apify API error HTTP {exc.code}: {body}")
 
+
 if __name__ == "__main__":
-    raw = sys.argv[1] if len(sys.argv) > 1 else '{"startUrls":["https://example.com"],"maxPages":10,"checkAiBots":true}'
-    payload = json.loads(raw)
+    payload = json.loads(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_PAYLOAD
     items = run_actor(payload)
     print(json.dumps(items, indent=2, ensure_ascii=False))
